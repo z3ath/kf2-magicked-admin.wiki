@@ -3,7 +3,7 @@
 Magicked provides in-game commands for tracking and ranking player stats, administration and various other quality of life improvements for dedicated Killing Floor 2 Servers. Utilizing Killing Floor 2's built in web admin Magicked maintains the distinct ability of not affect a server's ranked or custom status. It can be ran either directly on the server or remotely, and manage any number of servers at once. It is interfaced via an in-game chatbot or through the chat console of the web admin. 
 
 ### Current Features
-This is not currently not an exhaustive list of available features but a curt overview.
+This is not currently an exhaustive list of available features but a curt overview.
 * Enable and Disable a password quickly from in-game.\
 ![](https://steamuserimages-a.akamaihd.net/ugc/939436531238798959/C898CA58C59250B7AE2F88617EE2181A5E9A8F57/)
 * Greet players upon entering the game.\
@@ -16,6 +16,7 @@ This is not currently not an exhaustive list of available features but a curt ov
     * The total amount of kills and dosh earned on a server.
     * After wave reports showing the player with the most dosh or kills from the previous wave.
     * And so on!
+
 ### Planned Features
 * Auto Updating Map Cycle: This will be a section for the Map Cycle that contains the 20 or so most popular maps played on the server, or 20 most popular maps according to the Steam Workshop Map Ratings.
 * Steam ID's instead of Steam Names: Plan for Player Stats to be saved to Steam ID's instead of Steam Names, which will mean when a player changes their Steam Name their stats will follow.
@@ -47,7 +48,6 @@ Magicked admin does not require any modification to your server to operate prope
 * lxml
 * colorama
 * termcolor
-
 Build by running the provided scripts `build.bat` or `build.sh` after installing dependencies via pip.
 
 ## Basic Setup (XX minutes)
@@ -64,19 +64,24 @@ Example:\
 `username = Magicked`\
 `password = SuperSecretPassword`
 6. Run python main.py if executing from source. If you're using a binary execute magicked_admin.exe.
+7. Consider reading the Advanced Setup guide for further configuration options.
 
 If you are running Magicked on the same machine as your server is running on you can keep the address as `127.0.0.1` and just change the **Port Number** to the **Webadmin Port Number**. If you rent or run your server on another PC you will need to change the IP from `127.0.0.1` to the public IP of the machine the server is hosted on in addition to the port number. _This would be the IP that you would connect to in game_\
 `Username` and `Password` should be the username and password of whatever web admin account you want Magicked to communicate through.\
 If you are executing or building from source you will need to ensure that the example configs are copied from the config folder to the root folder, the build scripts should do this automatically.\
 
 ## Advanced Setup (XX minutes)
-(Full steps)
-More to be included here.   
+In order to fully utlize all the features of Magicked it is suggested that you follow this list to setup Magicked:
+1. Enable Weekly and Endless Mode.
+2. Configure Multi-Admin for use with Magicked. 
+3. Confiugure `magicked_admin.conf`fully.
+4. Welcome Screen
+5. MOTD Init
+6. Check out the Advanced section  
 ### Enabling Weekly and Endless Mode
-_You can leave your server/s open while you make these edits._
-
-1. Open `current_rules.inc` which is located at `.\kf2server\KFGame\Web\ServerAdmin`\ 
-You should now see something that looks like:
+_You can leave your server/s open while you make these edits._ 
+1. On the machine that you are hosting your Server on navigate to `.\kf2server\KFGame\Web\ServerAdmin`
+2. You should see a file named `current_rules.inc` open that file, you should now see something that looks like:
 ````
 <dt>Players</dt>
 <dd><%rules.numplayers%>/<%rules.maxplayers%></dd>
@@ -91,7 +96,7 @@ You should now see something that looks like:
 <dt>Player Kick voting</dt>
 <dd><%rules.kickvote%></dd>
 ````
-3. Now press Ctrl + A in the `current_rules.inc` file and delete all the code. Now copy the code below and paste it into the file.
+2. Select and delete all the code in `current_rules.inc` and paste the code below into file:
 ````
 <dt>Wave</dt>
 <dd><%wave.num%>/<%wave.max%></dd>
@@ -109,9 +114,7 @@ You should now see something that looks like:
 <dd><%rules.kickvote%></dd>
 ````
 4. Save, exit and refresh Webadmin to check the changes are working properly, It should look something like.
-IMAGE
-
-Now to edit the next file
+**IMAGE HERE**
 5. Open `gamesummary.inc` you should see:
 ````
 <div class="gs_mapimage"><img src="<%map.image%>" alt="<%map.name%>"/></div>
@@ -124,7 +127,7 @@ Now to edit the next file
   <dd class="gs_time"><%time.elapsed%>/<%time.timelimit%></dd>
 </dl>
 ````
-6. Now press Ctrl + A in the gamesummary.inc file and delete all the code. Now copy the code below and paste it into the file.
+6. Select and delete all the code in `gamesummary.inc` and paste the code below into file:
 ````
 <div class="gs_mapimage"><img src="<%map.image%>" alt="<%map.name%>"/></div>
 <dl class="gs_details">
@@ -137,21 +140,14 @@ Now to edit the next file
 </dl>
 ````
 7. Save, exit and refresh Webadmin to check the changes are working properly, it should look like
+**Endless IMAGE**
+**Weekly IMAGE**
 
-Endless
-
-
-
-
-Weekly
-
-
-
-Now you can launch Magicked Admin and it will work with Endless and Weekly mode.
+8. Launch Magicked, it will work with Endless and Weekly mode.
 
 Note: In Endless mode when you have players in your server, webadmin will show for example "Wave 30/31" or "Wave 30/30", however, when the server doesn't have any players it will show "Wave 0/254".
 
-### Multi-Admin
+### Configuring Multi-Admin
 Configuring MultiAdmin (Optional)
 If you want to name your chatbot something other than Admin, follow these steps.
 
@@ -178,16 +174,23 @@ Give it a Display Name, Password and Enable the Account (The display name is the
 Leave Access Order set to "Deny/Allow" and also dont add any Deny Patterns or Allow Patterns.
 
 Click Save and your done.
-### Multiple Servers
-Magicked Admin can work with any amount of servers you run.
 
-_Note: For each server you make you need to make a copy of server_one.motd and server_one.init and rename them to server_two.motd and server_two.init for a third server it would be server_three.motd and server_three.init and so on._
+### Magicked_admin.conf
+For each server that you have you will need an entry in `magicked_admin.conf`\
+You can find your `magicked_admin.conf` in `directory` it should look something like this:
+````
+[DEFAULT]
 
-To configure more servers, find magicked_admin.conf, and open it in Notepad.
-
-Copy the whole section of text you see in your file, and paste it below the first, separate the two with an empty line and in the one you just pasted change [server_one] to [server_two] also change the Port Number to your other Webadmin Port.
-
-Below is an example.
+[server_one]
+address = 127.0.0.1:8080
+username = ChattyMcChaterFace
+password = ChattyMcChaterFace
+game_password = 123
+motd_scoreboard = False
+map_autochange = False
+multiadmin_enabled = True
+````
+A server containing multiple entries will look something like:
 ````
 [server_one]
 address = 127.0.0.1:8080
@@ -198,17 +201,22 @@ motd_scoreboard = False
 map_autochange = False
 multiadmin_enabled = True
 
-[server_two]
-address = 127.0.0.1:8082
+[server_one]
+address = 127.0.0.1:8080
 username = ChattyMcChaterFace
 password = ChattyMcChaterFace
 game_password = 123
 motd_scoreboard = False
-map_autochange = False
-multiadmin_enabled = True
 ````
-You can do this for as many servers as you want.
-### Welcome Screen
+These are the current options available in the config.
+* **Address:** If you are running Magicked on the same machine as your server is running on you can keep the address as `127.0.0.1` and just change the _port number_ to the _webadmin port number_. If you rent or run your server on another PC you will need to change the IP from `127.0.0.1` to the public IP of the machine the server is hosted on in addition to the port number. _This would be the IP that you would connect to in game_\
+* **Username:** should match the username of the web admin account you would like Magicked to communicate through
+* **Password:** should match the password of the web admin account you would like Magicked to communicate through
+* **game_password:**
+* **motd_scoreboard <True|False>:**
+
+
+### Configuring your Welcome Screen
 server_one.motd is your Welcome Screen Scoreboard file. If you open it, you will see
 Welcome to our server.
 ````
@@ -227,25 +235,24 @@ You can edit it in any way you want.
 
 Here is my Survival Suicidal Welcome Screen as an example of what can be achieved. See this guide and go to the Welcome Screen Explained Section for how to change text colours/size.
 ````
-			<font color="#FF8C00" size="30">Welcome to <b>Noobs R US</b>. Hosted in <b>UK</b>.</font>
-		 <font color="#8B0000"><b>Maps Updated : 29th March 2018 | Server IP : 80.3.113.1:7779</b></font>
+<font color="#FF8C00" size="30">Welcome to <b>Noobs R US</b>. Hosted in <b>UK</b>.</font>
+<font color="#8B0000"><b>Maps Updated : 29th March 2018 | Server IP : 80.3.113.1:7779</b></font>
 <font color="#6495ED" size="25">=	-	=	-	=	-	=	-	=	-	=	-	=	-	=</font>
-		   <font color="#8B0000"><b>Top Players by Kills &#8595;&#8595; | Total Kills = %SRV_K | Total Dosh = %SRV_D
+<font color="#8B0000"><b>Top Players by Kills &#8595;&#8595; | Total Kills = %SRV_K | Total Dosh = %SRV_D
 <font color="#FF8C00">	   1. %PLR [%SCR]		2. %PLR [%SCR]		3. %PLR [%SCR]
 	   4. %PLR [%SCR]		5. %PLR [%SCR]		6. %PLR [%SCR]
 	   7. %PLR [%SCR]		8. %PLR [%SCR]		9. %PLR [%SCR]</font>
 <font color="#6495ED" size="25">=	-	=	-	=	-	=	-	=	-	=	-	=	-	=</font>
-      &#8595;&#8595;&#8595;&#8595;&#8595;  <font color="#8B0000"><b>Player Commands : !help, !info, !kills, !dosh, !me, !stats  &#8595;&#8595;&#8595;&#8595;&#8595;
+<font color="#8B0000"><b>Player Commands : !help, !info, !kills, !dosh, !me, !stats  &#8595;&#8595;&#8595;&#8595;&#8595;
                                  !top_kills, !top_dosh, !server_kills, !server_dosh 
                                   !steam_group, !admin_contact, !server_info</b></font>
 ````
 Notes:
-The scoreboard updates every 5 minutes.
-If there has not been enough players, the scoreboard will still have some "%PLR [%SCR]" in it. Wait for more players and all 9 places will be filled with player names and player kills/player dosh
+* The scoreboard updates every 5 minutes.
+* If there has not been enough players, the scoreboard will still have some "%PLR [%SCR]" in it. Wait for more players and all 9 places will be filled with player names and player kills/player dosh
 
-### MOTD Init
+### Configuring your Init files
 
-Init Files Explained
 Server_one.init is for Automating Timed/Wave/Trader Messages.
 
 Note: If you do not want to use this feature, you can open the file and delete all of the text.
@@ -315,5 +322,6 @@ This will post a message after every wave saying which player killed the most ze
 
 # Advanced 
 ## Modifying the Web Admin
+### Adding Gametracker to WebAdmin
 ## Access Plus
 # Troubleshooting 
