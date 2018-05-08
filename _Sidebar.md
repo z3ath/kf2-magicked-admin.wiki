@@ -1,24 +1,24 @@
-### Overview
-* About
-   * Current Features
-   * Planned Features
-   * Credit
-   * Special Thanks
-### Setup
-* Prerequisites
-* Basic Setup
-* Advanced Setup  
-    * Enabling Weekly and Endless Mode
-    * Multi-Admin
-    * Magicked_admin.conf
-    * Welcome Screen
-    * MOTD Init 
-    * Renaming Servers
-    * Resetting Scoreboards
-### Usage
-* Player Commands
-* Admin Commands
-### Advanced
-* Modifying the Web Admin
-* Access Plus
-### Troubleshooting
+### [Overview](https://github.com/th3-z/kf-magicked-admin/wiki#overview)
+* [About](https://github.com/th3-z/kf-magicked-admin/wiki#about)
+   * [Current Features]()
+   * [Planned Features]()
+   * [Credit]()
+   * [Special Thanks]()
+### [Setup]()
+* [Prerequisites]()
+* [Basic Setup]()
+* [Advanced Setup]()
+    * [Enabling Weekly and Endless Mode]()
+    * [Multi-Admin]()
+    * [Magicked_admin.conf]()
+    * [Welcome Screen]()
+    * [MOTD Init]()
+    * [Renaming Servers]()
+    * [Resetting Scoreboards]()
+### [Usage]()
+* [Player Commands]()
+* [Admin Commands]()
+### [Advanced]()
+* [Modifying the Web Admin]()
+* [Access Plus]()
+### [Troubleshooting]()
