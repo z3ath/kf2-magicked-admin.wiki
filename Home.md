@@ -42,7 +42,8 @@ It is currently being maintained by:
 Magicked admin does not require any modification to your server to operate properly, however, to utilize all of the features included some modifications may be required. If you are not interested in making any modifications to your web admin you can continue to the basic setup section. 
 
 ### Enable Extra Features
-1. Enable Weekly and Endless Mode
+1. Enable weekly and endless mode.
+2. Add perk level to web admin. 
 
 ### Dependencies and Building from Source
 * Python 3.4+
@@ -155,6 +156,20 @@ Weekly\
 8. Launch Magicked, it will now be able work with Endless and Weekly mode.
 
 _Note: In Endless mode when you have players in your server, webadmin will show for example "Wave 30/31" or "Wave 30/30", however, when the server doesn't have any players it will show "Wave 0/254"._
+
+### Add Perk Level to Webadmin
+1. Navigate to `.\KFGame\Web\ServerAdmin`
+2. Open the `current.html` then search for Players or scroll down and you should see the headers Name, Perk, Dosh, Health, Kills, and Ping.
+3. Add `<th>Level</th>` and place it under the Perk line. It should looks something like: 
+![](https://steamuserimages-a.akamaihd.net/ugc/848220431531004050/A9DA93FEB2D14F49EB7D8237D0AFCC0E9A6E15E9/)
+4. Next open `current_players.html` Right away you should see the headers titled Player name, Ping, IP, Steam ID, etc. similar to before.
+5. Add `<th>Perk</th>` and `<th>Level</th>` and place them under the Player name line. It should look something like: 
+![](https://steamuserimages-a.akamaihd.net/ugc/848220431530823485/FC92626E81F41FE1BB62B00E95C613DD748F85CC/)
+6. Now open `current_player_row.inc` and add the `<td class="right"><%player.perk.level%></td>` under `%player.perk.name%` It should look something like: 
+![](https://steamuserimages-a.akamaihd.net/ugc/848220431530845263/CCB5981A75A8B1F6692CBD4EF679152471203973/)
+7. Finally open `current_players_row.inc` and add `<td><%player.perk.name%></td>` and `<td class="center"><%player.perk.level%></td>` under `%player.name%`. Be sure to also change `%player.ping%` class from `right` to `center`. When you are finished it should look something like: 
+![](https://steamuserimages-a.akamaihd.net/ugc/848220431530952270/B08807307C9D1E4F4C4B8C19EEF82FCFBB1A5010/)
+8. You should be all finished, close and save all your files and reload the web-admin to ensure perk level is displaying correctly. 
 
 ### Configuring Multi-Admin 
 If you haven't spent much time configuring your server you are very likely using the default web-admin credentials which looks something like this:\
