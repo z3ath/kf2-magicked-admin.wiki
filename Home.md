@@ -363,5 +363,7 @@ _Note: If you do not want to use this feature, you can open the file and delete 
 # Advanced 
 ## Modifying the Web Admin
 ### Adding Gametracker to WebAdmin
-## Access Plus
+## Other suggested Mods
+### Access Plus
+Access Plus is a tool created by Marco and currently maintained by Freebase than extends the built in console commands and is a great supplement to Magicked.
 # Troubleshooting 
