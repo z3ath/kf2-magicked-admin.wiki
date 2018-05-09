@@ -181,38 +181,50 @@ For each server that you have you will need an entry in `magicked_admin.conf`\
 You can find your `magicked_admin.conf` file in Magicked's root directory. It should look something like this:
 ````
 [DEFAULT]
+log_level = INFO
 
 [server_one]
 address = 127.0.0.1:8080
-username = ChattyMcChaterFace
-password = ChattyMcChaterFace
-game_password = 123
+username = Admin
+password = 123
+game_password = Game_Password
 motd_scoreboard = False
-map_autochange = False
-multiadmin_enabled = True
+scoreboard_type = kills
+enable_greeter = True
 ````
 A server containing multiple entries will look something like this:
 ````
-[server_one]
-address = 127.0.0.1:8080
-username = ChattyMcChaterFace
-password = ChattyMcChaterFace
-game_password = 123
-motd_scoreboard = False
+[DEFAULT]
+log_level = INFO
 
 [server_one]
 address = 127.0.0.1:8080
-username = ChattyMcChaterFace
-password = ChattyMcChaterFace
-game_password = 123
+username = Admin
+password = 123
+game_password = Game_Password
 motd_scoreboard = False
+scoreboard_type = kills
+enable_greeter = True
+
+[server_two]
+address = 127.0.0.1:8081
+username = Admin
+password = 123
+game_password = Game_Password
+motd_scoreboard = False
+scoreboard_type = kills
+enable_greeter = True
 ````
 **Current Configuration Options:**
-* `Address` - If you are running Magicked on the same machine as your server is running on you can keep the address as `127.0.0.1` and just change the _port number_ to the _webadmin port number_. If you rent or run your server on another PC you will need to change the IP from `127.0.0.1` to the public IP of the machine the server is hosted on in addition to the port number. _This would be the IP that you would connect to in game_\
-* `Username` - should match the username of the web admin account you would like Magicked to communicate through.
-* `Password` - should match the password of the web admin account you would like Magicked to communicate through.
-* `game_password` - Set this to whatever you would like your servers game password.
-* `motd_scoreboard <True|False>` Enabling and disabling the MOTD scoreboard. 
+* `Address` - The address which Magicked will connect to. If you are running Magicked on the same machine as your server is running on you can keep `address` as `127.0.0.1` and just change the port number to the web-admin port number. If you run your server on another machine you will need to change `address` from `127.0.0.1` to the public IP of the machine your server is hosted on in addition to the port number. _This would be the IP that you would connect to in game plus the web-admin port number._ 
+* `Username` - Configuring the username of the web admin account you would like Magicked to communicate through.
+* `Password` - Should match the password of the web admin account you would like Magicked to communicate through.
+* `game_password` - Configuring your servers game password. Set this to whatever you would like. 
+* `motd_scoreboard <True|False>` - Enabling and disabling the MOTD scoreboard. 
+* `scoreboard_type <kills|dosh>` - Setting the scoreboard type to either kills or dosh.
+* `enable_greeter <True|False>` - Enabling or disabling the greeter. 
+
+_Note: You can configure default options by placing them under`[DEFAULT]`_
 
 ### Configuring your Welcome Screen
 Magicked offers the ability to create a scoreboard and manage your MOTD through MOTD init's. Each server found in `magicked_admin.conf` will require it's own MOTD init. If you are using the default Magicked configuration your MOTD init will be `server_one.motd`\
@@ -267,7 +279,7 @@ Some examples of what you can do are:
 * Wave recaps
 * Etc. 
 
-Some of the options that you have available are:
+The current options for command configuration are:
 * `start_tc` - Timed command that executes every # seconds.   
 * `start_wc` - Wave command, executes on a specific wave.
 * `start_trc` - Trader command, executes when the trader opens. 
