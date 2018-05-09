@@ -366,4 +366,6 @@ _Note: If you do not want to use this feature, you can open the file and delete 
 ## Other suggested Mods
 ### Access Plus
 Access Plus is a tool created by Marco and currently maintained by Freebase than extends the built in console commands and is a great supplement to Magicked.
+### Controlled Difficulty - Tiger's Build 
+If you are looking for more challenging gameplay and also like statistics, checkout Tiger's build of Controlled Difficulty which includes various statistics such as amount of large zeds killed and accuracy.  
 # Troubleshooting 
