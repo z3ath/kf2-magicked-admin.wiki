@@ -192,8 +192,7 @@ _Note: For the security minded folks a template for permissions will be added so
 _Note: The display name is the name people will see, the username is what Magicked will use to login._
 
 ### Magicked_admin.conf
-For each server that you have you will need an entry in `magicked_admin.conf`\
-You can find your `magicked_admin.conf` file in Magicked's root directory. It should look something like this:
+The heart of Magicked's configuration is in `magicked_admin.conf` all of your servers setting will be contained within one `magicked_admin.conf` file, however, each server will need it's own entry. You can find your `magicked_admin.conf` file in Magicked's root directory. It should look something like this:
 ````
 [DEFAULT]
 log_level = INFO
@@ -231,6 +230,7 @@ scoreboard_type = kills
 enable_greeter = True
 ````
 **Current Configuration Options:**
+* `log_level <INFO|DEBUG|WARNING>` - The log level, `INFO` is the standard log level.  
 * `Address` - The address which Magicked will connect to. If you are running Magicked on the same machine as your server is running on you can keep `address` as `127.0.0.1` and just change the port number to the web-admin port number. If you run your server on another machine you will need to change `address` from `127.0.0.1` to the public IP of the machine your server is hosted on in addition to the port number. _This would be the IP that you would connect to in game plus the web-admin port number._ 
 * `Username` - Configuring the username of the web admin account you would like Magicked to communicate through.
 * `Password` - Should match the password of the web admin account you would like Magicked to communicate through.
@@ -243,7 +243,7 @@ _Note: You can configure default options by placing them under`[DEFAULT]`_
 
 ### Configuring your Welcome Screen
 Magicked offers the ability to create a scoreboard and manage your MOTD through .motd files. Each server found in `magicked_admin.conf` will require it's own .motd file. If you are using the default Magicked configuration your .motd file will be `server_one.motd`\
-To create a new MOTD init copy your default MOTD init and rename it to `<your server name>_motd.init` Repeat this process for each entry in `magicked_admin.conf`\
+To create a new MOTD init copy your default .motd file and rename it to `<your server name>_motd.init` Repeat this process for each entry in `magicked_admin.conf`\
 If you take a look at the default MOTD init it should look something like this:
 ````
 Welcome to our server.
@@ -259,7 +259,7 @@ Have fun and good luck!
 ````
 Magicked has several modifiers that will be populated with values from Magicked's databases they are:
 * `%PLR` - player name
-* `%SCR` - player kills or player dosh (Set in `magicked_admin.conf`) 
+* `%SCR` - player kills or dosh (Set in `magicked_admin.conf`) 
 * `%SRV_K` - server kills 
 * `%SRV_D` - server dosh 
 
@@ -281,14 +281,15 @@ Source:
                                  !top_kills, !top_dosh, !server_kills, !server_dosh 
                                   !steam_group, !admin_contact, !server_info</b></font>
 ````
-_Note: If you would like more information on how to change the text color and size see [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=1110775580) and go to the Welcome Screen Explained Section._\
+_Note: If you would like more information on how to change the text color and size see [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=1110775580) and go to the Welcome Screen Explained section._\
 **Templates**
 ````
 ````
 
 ### Configuring your .init files
-Magicked allows you to have scripted messages and issue various commands, commands are set through .init files. Much like your welcome screen each server found in `magicked_admin.conf` will require it's own .init file. If you ran magicked admin with the default configuration your .init file will be `server_one.init`.\
-To create a new init copy your default init and rename it to `<your server name>.init` Repeat this process for each entry in `magicked_admin.conf`\
+Magicked allows you to have scripted messages and issue various commands. Commands are set through .init files. Much like your welcome screen each server found in `magicked_admin.conf` will require it's own .init file. If you ran magicked admin with the default configuration your .init file will be `server_one.init`.\
+To create a new init copy your default .init file and rename it to `<your server name>.init` Repeat this process for each entry in `magicked_admin.conf`\
+
 Some examples of what you can do are:
 * advertisement messages like "Join our steam group" or "Like the server? Favorite it."
 * Wave recaps.
@@ -308,7 +309,7 @@ start_trc say Traders Open! Gear up! Heal Up!
 start_trc top_dosh -w
 start_trc top_kills -w
 ````
-Now Let's go over what these three actually do. It's quite simple.
+Here's what these commands actually do, it's quite simple.
 
 `start_tc 120 say Like the Server? Favorite it!`\
 What this does, is it starts a Timed Command that executes every 120 seconds, which will say "Like the Server? Favorite it!" in Game Chat.\
