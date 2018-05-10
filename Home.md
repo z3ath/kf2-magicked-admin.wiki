@@ -242,7 +242,7 @@ enable_greeter = True
 _Note: You can configure default options by placing them under`[DEFAULT]`_
 
 ### Configuring your Welcome Screen
-Magicked offers the ability to create a scoreboard and manage your MOTD through MOTD init's. Each server found in `magicked_admin.conf` will require it's own MOTD init. If you are using the default Magicked configuration your MOTD init will be `server_one.motd`\
+Magicked offers the ability to create a scoreboard and manage your MOTD through .motd files. Each server found in `magicked_admin.conf` will require it's own .motd file. If you are using the default Magicked configuration your .motd file will be `server_one.motd`\
 To create a new MOTD init copy your default MOTD init and rename it to `<your server name>_motd.init` Repeat this process for each entry in `magicked_admin.conf`\
 If you take a look at the default MOTD init it should look something like this:
 ````
@@ -286,13 +286,14 @@ _Note: If you would like more information on how to change the text color and si
 ````
 ````
 
-### Configuring your Init files
-Magicked allows you to have scripted messages and issue various commands, commands are set through init's. Much like your welcome screen each server found in `magicked_admin.conf` will require it's own init. If you ran magicked admin with the default configuration your init file will be `server_one.init`.\
+### Configuring your .init files
+Magicked allows you to have scripted messages and issue various commands, commands are set through .init files. Much like your welcome screen each server found in `magicked_admin.conf` will require it's own .init file. If you ran magicked admin with the default configuration your .init file will be `server_one.init`.\
 To create a new init copy your default init and rename it to `<your server name>.init` Repeat this process for each entry in `magicked_admin.conf`\
 Some examples of what you can do are:
 * advertisement messages like "Join our steam group" or "Like the server? Favorite it."
-* Wave recaps
-* Etc. 
+* Wave recaps.
+* Messages when the trader has opened.
+* Toggling the password after a certain wave. 
 
 The current options for command configuration are:
 * `start_tc` - Timed command that executes every # seconds.   
