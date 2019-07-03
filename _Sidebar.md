@@ -1,5 +1,5 @@
 ### [Overview](https://github.com/th3-z/kf-magicked-admin/wiki#overview)
-* [About](https://github.com/th3-z/kf-magicked-admin/wiki#about)
+* [About](#about)
    * [Current Features](https://github.com/th3-z/kf-magicked-admin/wiki#current-features)
    * [Planned Features](https://github.com/th3-z/kf-magicked-admin/wiki#planned-features)
    * [Credit](https://github.com/th3-z/kf-magicked-admin/wiki#credit)
